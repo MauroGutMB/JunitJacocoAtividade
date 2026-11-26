@@ -1,9 +1,13 @@
 package br.edu.ifpi;
 
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.Test;
+
 class ResultadoAlunoTest {
+
+  // ---------- classificar() ----------
+
   @Test
   void deveAprovarNotaOito() {
     // Arrange: preparar o objeto e a entrada.
@@ -20,153 +24,196 @@ class ResultadoAlunoTest {
   @Test
   void deveReprovarNotaSeis() {
     ResultadoAluno aluno = new ResultadoAluno();
-    String resultado = aluno.classificar(6.0);
-    assertEquals("Reprovado", resultado);
+    assertEquals("Reprovado", aluno.classificar(6.0));
   }
 
   @Test
   void deveAprovarNotaSete() {
     ResultadoAluno aluno = new ResultadoAluno();
-    String resultado = aluno.classificar(7.0);
-    assertEquals("Aprovado", resultado);
+    assertEquals("Aprovado", aluno.classificar(7.0));
   }
 
-  // Calcular média entre 8 e 6 deve resultar em 7
+  // Valores limite: 6.9 e 7.1
   @Test
-  void deveCalcularMedia() {
+  void deveReprovarMaiorNotaReprovada() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(6.0, 8.0);
-    assertEquals(7.0, media);
+    assertEquals("Reprovado", aluno.classificar(6.9));
   }
 
   @Test
-  void deveReprovarMedia() {
+  void deveAprovarAcimaDoLimite() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(6.0, 6.0);
-    String resultado = aluno.classificar(media);
-    assertEquals("Reprovado", resultado);
+    assertEquals("Aprovado", aluno.classificar(7.1));
+  }
+
+  // ---------- calcularMedia() ----------
+
+  @Test
+  void deveCalcularMediaDuasNotasDiferentes() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(7.0, aluno.calcularMedia(6.0, 8.0));
   }
 
   @Test
-  void deveAprovarMedia() {
+  void deveCalcularMediaDuasNotasIguais() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(8.0, 6.0);
-    String resultado = aluno.classificar(media);
-    assertEquals("Aprovado", resultado);
-  }
-
-  // teste de particionamento de classse
-  // // 6.9, 7.0, 7.1
-
-  @Test
-  void deveReprovarMaiorNotaPossivel() {
-    ResultadoAluno aluno = new ResultadoAluno();
-    double media = 6.9;
-    String resultado = aluno.classificar(media);
-    assertEquals("Reprovado", resultado);
+    assertEquals(6.0, aluno.calcularMedia(6.0, 6.0));
   }
 
   @Test
-  void deveAprovarMenorNotaPossivel() {
+  void deveCalcularMediaNotasDecimais() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = 7.0;
-    String resultado = aluno.classificar(media);
-    assertEquals("Aprovado", resultado);
+    assertEquals(8.35, aluno.calcularMedia(8.4, 8.3), 0.001);
   }
 
   @Test
-  void deveAprovarAcimaMenorPossivel() {
+  void deveCalcularMediaNosExtremosDoDominio() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = 7.1;
-    String resultado = aluno.classificar(media);
-    assertEquals("Aprovado", resultado);
+    assertEquals(0.0, aluno.calcularMedia(0.0, 0.0));
+    assertEquals(10.0, aluno.calcularMedia(10.0, 10.0));
   }
 
-  // duas notas iguais
-  @Test
-  void mediaDuasNotasIguais() {
-    ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(6.0, 6.0);
-    assertEquals(6, media);
-  }
+  // ---------- classificarDesempenho() ----------
+  // Rodada 1: representantes de cada classe de equivalência
+  // Rodada 2: valores limite com uma casa decimal
 
-  // duas notas diferentes
   @Test
-  void mediaDuasNotasDiferentes() {
+  void desempenhoInsuficiente() {
     ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(9.0, 7.0);
-    assertEquals(8, media);
-  }
-
-  // como verificar notas decimais
-  @Test
-  void mediaDuasNotasDecimais() {
-    ResultadoAluno aluno = new ResultadoAluno();
-    double media = aluno.calcularMedia(8.4, 8.3);
-    assertEquals(8.35, media);
-  }
-
-  // quais sao os extremos validos do dominio do desempenho
-  // 4.99, 5, 5.01, 6.99, 7, 7.01, 8.99, 9, 9.01
-  @Test
-  void testarDesempenhoInsuficiente() {
-    ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Insuficiente", aluno.classificarDesempenho(4.99));
+    assertEquals("Insuficiente", aluno.classificarDesempenho(3.0));
   }
 
   @Test
-  void testarDesempenhoRegular1() {
+  void desempenhoRegular() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Insuficiente", aluno.classificarDesempenho(5));
-  }
-
-  // assertEquals("Regular", aluno.classificarDesempenho(5.01));
-  @Test
-  void testarDesempenhoRegular2() {
-    ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Regular", aluno.classificarDesempenho(5.01));
+    assertEquals("Regular", aluno.classificarDesempenho(6.0));
   }
 
   @Test
-  void testarDesempenhoRegular3() {
+  void desempenhoBom() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Regular", aluno.classificarDesempenho(6.99));
+    assertEquals("Bom", aluno.classificarDesempenho(8.0));
   }
 
   @Test
-  void testarDesempenhoBom1() {
+  void desempenhoExcelente() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Bom", aluno.classificarDesempenho(7));
+    assertEquals("Excelente", aluno.classificarDesempenho(9.5));
   }
 
   @Test
-  void testarDesempenhoBom2() {
+  void desempenhoLimiteInferior() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Bom", aluno.classificarDesempenho(7.01));
+    assertEquals("Insuficiente", aluno.classificarDesempenho(0.0));
   }
 
   @Test
-  void testarDesempenhoBom3() {
+  void desempenhoAbaixoDeCinco() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Bom", aluno.classificarDesempenho(8.99));
+    assertEquals("Insuficiente", aluno.classificarDesempenho(4.9));
   }
 
   @Test
-  void testarDesempenhoExcelente1() {
+  void desempenhoFronteiraCinco() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Excelente", aluno.classificarDesempenho(9));
+    assertEquals("Regular", aluno.classificarDesempenho(5.0));
   }
 
   @Test
-  void testarDesempenhoExcelente2() {
+  void desempenhoAbaixoDeSete() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Excelente", aluno.classificarDesempenho(9.01));
+    assertEquals("Regular", aluno.classificarDesempenho(6.9));
   }
 
   @Test
-  void testarDesempenhoExcelente3() {
+  void desempenhoFronteiraSete() {
     ResultadoAluno aluno = new ResultadoAluno();
-    assertEquals("Excelente", aluno.classificarDesempenho(10));
+    assertEquals("Bom", aluno.classificarDesempenho(7.0));
   }
 
+  @Test
+  void desempenhoAbaixoDeNove() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals("Bom", aluno.classificarDesempenho(8.9));
+  }
+
+  @Test
+  void desempenhoFronteiraNove() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals("Excelente", aluno.classificarDesempenho(9.0));
+  }
+
+  @Test
+  void desempenhoLimiteSuperior() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals("Excelente", aluno.classificarDesempenho(10.0));
+  }
+
+  // ---------- verificarAprovacao(): tabela de decisão R1..R8 ----------
+
+  @Test
+  void aprovacaoR1_todasAtendidas() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(true, aluno.verificarAprovacao(8.0, 90.0, true));
+  }
+
+  @Test
+  void aprovacaoR2_faltaAtividades() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(8.0, 90.0, false));
+  }
+
+  @Test
+  void aprovacaoR3_faltaFrequencia() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(8.0, 60.0, true));
+  }
+
+  @Test
+  void aprovacaoR4_faltaFrequenciaEAtividades() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(8.0, 60.0, false));
+  }
+
+  @Test
+  void aprovacaoR5_faltaMedia() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(5.0, 90.0, true));
+  }
+
+  @Test
+  void aprovacaoR6_faltaMediaEAtividades() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(5.0, 90.0, false));
+  }
+
+  @Test
+  void aprovacaoR7_faltaMediaEFrequencia() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(5.0, 60.0, true));
+  }
+
+  @Test
+  void aprovacaoR8_nenhumaCondicao() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(5.0, 60.0, false));
+  }
+
+  @Test
+  void aprovacaoLimitesMinimos() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(true, aluno.verificarAprovacao(7.0, 75.0, true));
+  }
+
+  @Test
+  void aprovacaoMediaAbaixoDoLimite() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(6.9, 75.0, true));
+  }
+
+  @Test
+  void aprovacaoFrequenciaAbaixoDoLimite() {
+    ResultadoAluno aluno = new ResultadoAluno();
+    assertEquals(false, aluno.verificarAprovacao(7.0, 74.9, true));
+  }
 }
