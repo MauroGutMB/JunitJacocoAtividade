@@ -4,7 +4,7 @@
 - **Curso:** Tecnólogo em Análise e Desenvolvimento de Sistemas
 - **Disciplina:** Engenharia de Software III)
 - **Professor:** Misael Costa
-- **Aluno:** Mauro Gutemberg
+- **Alunos:** Mauro Gutemberg & Ray Dias
 
 Projeto Java 21 com JUnit Jupiter 5.13.4 e JaCoCo 0.8.14. A classe de negócio é
 `src/main/java/br/edu/ifpi/ResultadoAluno.java` e os testes ficam em
